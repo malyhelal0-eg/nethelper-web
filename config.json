@@ -1,0 +1,268 @@
+{
+  "version": "5.0.0",
+  "released": "27 December 2026",
+  "status": "internal build",
+  "filename": "NetHelper-5.0.0-win-x64.exe",
+  "sha256": "1932aad45186ad5d0fc341ba353a3efefee8462caa8f5bebed73131900d4738b",
+  "download_url": "NetHelper-5.0.0-win-x64.exe",
+  "changelog_url": "changelog.html",
+  "windows": "Windows 10 22H2 · 11 · Server 2019/2022",
+  "arch": "64-bit",
+  "signature": "unsigned build: Windows warns about an unknown publisher, and Smart App Control or company policy may block it",
+  "facts": [
+    {
+      "label": "Runs on",
+      "value": "Windows 10 22H2 · 11 · Server 2019/2022",
+      "note": "64-bit"
+    },
+    {
+      "label": "Works with",
+      "value": "Ruckus ICX · SmartZone · FortiGate",
+      "note": "and anything with an IP, a web GUI or a console port"
+    },
+    {
+      "label": "Transport",
+      "value": "ICMP · SSH · Telnet · HTTP(S) · serial",
+      "note": "no SNMP, no agent, no telemetry"
+    }
+  ],
+  "equipment_note": "the families it was built around",
+  "equipment": [
+    {
+      "name": "Ruckus ICX switches",
+      "models": "7150 · 7250 · 7650 · 8200, single or stacked",
+      "access": "SSH · web GUI",
+      "does": "Ping and port state, an SSH console with the credentials you saved, and VLAN, port and LAG configuration generated from your sheet, exported as a .cfg per switch."
+    },
+    {
+      "name": "Ruckus SmartZone controllers",
+      "models": "SZ100 · SZ144 · vSZ",
+      "access": "HTTPS · SSH",
+      "does": "Opens the controller GUI inside the app, in its own tab, at the address and port you saved with the device."
+    },
+    {
+      "name": "FortiGate firewalls",
+      "models": "and most edge firewalls",
+      "access": "SSH · HTTPS",
+      "does": "Reachability and response time, console access, and the web GUI without leaving the app."
+    },
+    {
+      "name": "Access points, PDUs, servers",
+      "models": "any device with a web interface",
+      "access": "HTTP(S) · ICMP",
+      "does": "Found by IP, name, MAC and vendor, then opened in an embedded browser tab with the login you stored for it. MAC and vendor come from the local segment; behind a router you see the router's."
+    },
+    {
+      "name": "Console-only equipment",
+      "models": "switches, routers, UPS units",
+      "access": "Serial · Telnet",
+      "does": "A terminal in the app, over a USB serial adapter or Telnet, with sessions that close cleanly when you close the tab."
+    },
+    {
+      "name": "Anything with an IP",
+      "models": "even if NetHelper knows nothing about it",
+      "access": "ICMP · TCP",
+      "does": "Single ping, counted ping (50 or more, or continuous), TCP port check, DNS lookup and traceroute. The checks you run before you blame the switch."
+    }
+  ],
+  "does": [
+    {
+      "label": "Monitor",
+      "text": "Live ping on every saved device, latency in milliseconds, and a state you can read at a glance."
+    },
+    {
+      "label": "Test",
+      "text": "Ping, TCP port, DNS and traceroute from one screen, with a Stop button so a long run never holds the app."
+    },
+    {
+      "label": "Discover",
+      "text": "Scan a subnet for IP, name, MAC address and vendor, then add the devices you want to keep."
+    },
+    {
+      "label": "Organise",
+      "text": "Projects and folder trees per site, with credentials stored per folder and encrypted with Windows DPAPI, tied to your Windows account."
+    },
+    {
+      "label": "Configure",
+      "text": "Ruckus ICX configuration from a VLAN, port and LAG sheet, checked for duplicate ports, undefined VLANs and mismatched LAGs before anything is written."
+    },
+    {
+      "label": "Connect",
+      "text": "SSH, Telnet, serial console and device web GUIs, each opened from the device you already have selected."
+    }
+  ],
+  "not_included": [
+    {
+      "name": "SNMP",
+      "text": "No polling, no MIBs, no temperature charts. Ping and the CLI are what tell the truth on site."
+    },
+    {
+      "name": "Cloud",
+      "text": "No account, no sign-in, no sync. The app works on a network with no internet."
+    },
+    {
+      "name": "Agents",
+      "text": "Nothing is installed on the switches or servers it talks to."
+    },
+    {
+      "name": "Telemetry",
+      "text": "No usage reporting, no crash upload, no analytics."
+    },
+    {
+      "name": "Demo data",
+      "text": "The device list starts empty. It only contains what you add."
+    }
+  ],
+  "map": {
+    "width": 860,
+    "height": 520,
+    "wan": true,
+    "aria": "Example site map of a small network: a firewall, a core switch stack with a wireless controller beside it, three IDF switches and their access points, each with its latency. IDF-03 shows no reply.",
+    "caption": "A picture of what the app shows: every saved device, its latency, and the ones that stopped answering. SSH, Telnet, web GUI and serial open in the same window. Nothing on this page polls a network.",
+    "nodes": [
+      {
+        "id": "fw",
+        "label": "FortiGate 100F",
+        "sub": "10.0.10.1 · 1.2 ms",
+        "state": "ok",
+        "x": 345,
+        "y": 26,
+        "w": 170,
+        "h": 58
+      },
+      {
+        "id": "sz",
+        "label": "SmartZone 144",
+        "sub": "10.0.10.5 · 2.1 ms",
+        "state": "ok",
+        "x": 60,
+        "y": 160,
+        "w": 160,
+        "h": 58
+      },
+      {
+        "id": "core",
+        "label": "ICX 8200 stack",
+        "sub": "10.0.10.2 · 0.4 ms",
+        "state": "ok",
+        "x": 345,
+        "y": 160,
+        "w": 170,
+        "h": 58
+      },
+      {
+        "id": "idf1",
+        "label": "IDF-01",
+        "sub": "10.0.10.11 · 0.9 ms",
+        "state": "ok",
+        "x": 45,
+        "y": 300,
+        "w": 170,
+        "h": 58
+      },
+      {
+        "id": "idf2",
+        "label": "IDF-02",
+        "sub": "10.0.10.12 · 1.1 ms",
+        "state": "ok",
+        "x": 345,
+        "y": 300,
+        "w": 170,
+        "h": 58
+      },
+      {
+        "id": "idf3",
+        "label": "IDF-03",
+        "sub": "10.0.10.13 · no reply",
+        "state": "down",
+        "x": 645,
+        "y": 300,
+        "w": 170,
+        "h": 58
+      },
+      {
+        "id": "ap2f",
+        "label": "AP-2F",
+        "sub": "10.0.10.61 · 3.4 ms",
+        "state": "ok",
+        "x": 50,
+        "y": 440,
+        "w": 160,
+        "h": 54
+      },
+      {
+        "id": "srv",
+        "label": "CORE-SRV-01",
+        "sub": "10.0.10.30 · 0.7 ms",
+        "state": "ok",
+        "x": 345,
+        "y": 440,
+        "w": 170,
+        "h": 54
+      },
+      {
+        "id": "ap3f",
+        "label": "AP-3F",
+        "sub": "10.0.10.63 · not polled",
+        "state": "idle",
+        "x": 650,
+        "y": 440,
+        "w": 160,
+        "h": 54
+      }
+    ],
+    "edges": [
+      [
+        "fw",
+        "core"
+      ],
+      [
+        "core",
+        "sz"
+      ],
+      [
+        "core",
+        "idf1"
+      ],
+      [
+        "core",
+        "idf2"
+      ],
+      [
+        "core",
+        "idf3"
+      ],
+      [
+        "idf1",
+        "ap2f"
+      ],
+      [
+        "idf2",
+        "srv"
+      ],
+      [
+        "idf3",
+        "ap3f"
+      ]
+    ],
+    "stack": [
+      "fw",
+      "core",
+      "sz",
+      "idf1",
+      "ap2f",
+      "idf2",
+      "srv",
+      "idf3",
+      "ap3f"
+    ]
+  },
+  "changelog": [
+    {
+      "version": "5.0.0",
+      "date": "27 December 2026",
+      "summary": "Saved-password handling rewritten. A saved credential is no longer wiped when it cannot be read under the current Windows account, the app now says when it cannot read one instead of showing an empty box, and a failed save leaves the previous file untouched."
+    }
+  ],
+  "size": "68 MB"
+}
