@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NetHelper · changelog</title>
+<meta name="description" content="What changed in each NetHelper build.">
+<style>
+  :root{
+    --bg:#070a0d;
+    --panel:#0c1218;
+    --line:#1e2a35;
+    --line2:#16202a;
+    --text:#e2eaf1;
+    --body:#a9b9c7;
+    --dim:#8a9bab;
+    --faint:#5b6d7d;
+    --mono:ui-monospace,"Cascadia Mono","SF Mono",Menlo,Consolas,"DejaVu Sans Mono",monospace;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg);color:var(--text);
+    font-family:ui-sans-serif,system-ui,"Segoe UI","Liberation Sans",Roboto,"Helvetica Neue",Arial,sans-serif;
+    font-size:16px;line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  .page{max-width:900px;margin:0 auto;padding:64px 40px 56px}
+  a{color:#8fb8d4;text-decoration:none}
+  a:hover{color:#b6d5ea}
+  a:focus-visible{outline:2px solid #4aa8d8;outline-offset:3px;border-radius:2px}
+
+  .top{display:flex;justify-content:space-between;align-items:baseline;gap:20px;
+    padding-bottom:14px;border-bottom:1px solid var(--line)}
+  .top .name{font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#cfdae4}
+  .top .back{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:#6b7d8d}
+  .top .back:hover{color:#b6d5ea}
+
+  h1{font-size:32px;line-height:1.15;letter-spacing:-.02em;font-weight:600;margin:34px 0 8px;color:#f2f6fa}
+  .sub{font-size:14px;color:#8fa1b0;margin:0 0 34px}
+
+  .rel{border-top:1px solid var(--line2);padding:20px 0 4px;margin:0 0 22px}
+  .rel:first-of-type{border-top:1px solid var(--line)}
+  .relhead{display:flex;align-items:baseline;gap:16px;margin-bottom:8px}
+  .v{font-family:var(--mono);font-size:13px;color:#e6edf3;letter-spacing:.02em}
+  .d{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:#5b6d7d}
+  ul{margin:8px 0 0;padding-left:20px}
+  li{margin:0 0 4px;color:var(--body);font-size:14px}
+  li::marker{color:#4a5c6c}
+  .note{margin:6px 0 0;color:var(--body);font-size:14px;line-height:1.62;max-width:70ch}
+  .empty{color:#7d8fa0;font-size:14px;margin:6px 0 0}
+  .foot{margin-top:40px;padding-top:20px;border-top:1px solid var(--line);
+    font-family:var(--mono);font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:#4f616f}
+
+  @media (max-width:760px){
+    .page{padding:32px 18px 40px}
+    h1{font-size:26px;margin-top:26px}
+    .relhead{flex-direction:column;gap:2px}
+    .top{flex-direction:column;gap:6px}
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="top">
+    <span class="name">NetHelper</span>
+    <a class="back" href="index.html">← back to the download</a>
+  </div>
+
+  <h1>Changelog</h1>
+  <p class="sub">What changed in each build. Current: v5.0.0, 27 December 2026.</p>
+      <div class="rel">
+        <div class="relhead"><span class="v">v5.0.0</span><span class="d">27 December 2026</span></div>
+        <p class="note">Saved-password handling rewritten. A saved credential is no longer wiped when it cannot be read under the current Windows account, the app now says when it cannot read one instead of showing an empty box, and a failed save leaves the previous file untouched.</p>
+      </div>
+
+  <div class="foot">internal build</div>
+</div>
+</body>
+</html>
