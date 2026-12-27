@@ -1,0 +1,508 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>NetHelper {{VERSION}} for Windows · download</title>
+<meta name="description" content="NetHelper {{VERSION}} for Windows. Ping, test, discover and connect to the switches, firewalls and controllers on the site network you are plugged into.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="NetHelper {{VERSION}} for Windows">
+<meta property="og:description" content="Ping, test, discover and connect to the switches, firewalls and controllers on the site network you are plugged into. No browser tab, no cloud login.">
+<meta name="twitter:card" content="summary">
+<style>
+  :root{
+    --bg:#070a0d;
+    --panel:#0c1218;
+    --card:#0f1720;
+    --line:#1e2a35;
+    --line2:#16202a;
+    --text:#e2eaf1;
+    --body:#a9b9c7;
+    --dim:#8a9bab;
+    --faint:#5b6d7d;
+    --accent:#4aa8d8;
+    --green:#43c17a;
+    --amber:#d9a227;
+    --mono:ui-monospace,"Cascadia Mono","SF Mono",Menlo,Consolas,"DejaVu Sans Mono",monospace;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:ui-sans-serif,system-ui,"Segoe UI","Liberation Sans",Roboto,"Helvetica Neue",Arial,sans-serif;
+    font-size:16px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+  }
+  .wrap{max-width:1380px;margin:0 auto}
+  a{color:#8fb8d4;text-decoration:none}
+  a:hover{color:#b6d5ea}
+  a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
+
+  /* ---------------------------------------------------------------- hero */
+  .hero{
+    display:grid;grid-template-columns:440px minmax(0,1fr);gap:52px;
+    align-items:start;padding:70px 60px 54px;
+  }
+
+  .eyebrow{
+    display:flex;align-items:center;gap:13px;
+    font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;
+    color:var(--faint);margin-bottom:28px;
+  }
+  .eyebrow .name{color:#cfdae4;letter-spacing:.18em}
+  .eyebrow .dot{width:3px;height:3px;background:#3b4c5b;border-radius:50%}
+  .eyebrow .pill{
+    border:1px solid #2a3947;border-radius:2px;padding:3px 7px 2px;
+    color:#93a7b7;letter-spacing:.14em;font-size:10px;
+  }
+
+  h1{
+    font-size:45px;line-height:1.07;letter-spacing:-.028em;font-weight:600;
+    margin:0 0 20px;color:#f2f6fa;
+  }
+  .lede{
+    font-size:16.5px;line-height:1.62;color:#a9b9c7;margin:0 0 32px;max-width:430px;
+  }
+  .lede b{color:#dfe8f0;font-weight:500}
+
+  .dl{margin:0 0 32px}
+  .btn{
+    display:inline-flex;align-items:center;gap:12px;
+    background:#e9eff4;color:#0a0f14;
+    font-size:14.5px;font-weight:600;letter-spacing:-.005em;
+    padding:14px 22px;border-radius:3px;text-decoration:none;
+    border:1px solid #e9eff4;
+  }
+  .btn:hover{background:#fff;border-color:#fff;color:#0a0f14}
+  .btn .arch{
+    font-family:var(--mono);font-size:11px;font-weight:500;color:#48586a;letter-spacing:.06em;
+  }
+
+  .file{margin-top:16px;border-left:2px solid #26333f;padding-left:14px}
+  .fname{
+    font-family:var(--mono);font-size:12.5px;color:#c3d2de;letter-spacing:-.01em;
+    overflow-wrap:anywhere;
+  }
+  .fmeta{
+    margin-top:7px;font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;
+    text-transform:uppercase;color:#6b7d8d;
+  }
+  .sha{margin-top:8px}
+  .sha .lbl{
+    display:flex;align-items:center;gap:9px;font-family:var(--mono);font-size:8.5px;
+    letter-spacing:.16em;color:#57697a;text-transform:uppercase;margin-bottom:5px;
+  }
+  .sha .val{
+    font-family:var(--mono);font-size:10.5px;color:#8497a8;letter-spacing:0;
+    word-break:break-all;line-height:1.55;
+  }
+  .copy{
+    font-family:var(--mono);font-size:8.5px;letter-spacing:.14em;text-transform:uppercase;
+    background:none;border:1px solid #26333f;color:#7f93a5;border-radius:2px;
+    padding:2px 6px 1px;cursor:pointer;line-height:1.3;
+  }
+  .copy:hover{color:#b6d5ea;border-color:#3a4d5e}
+  .copy[data-done]{color:#5fc98d;border-color:#2c4636}
+
+  ul.facts{list-style:none;margin:0;padding:0;border-top:1px solid var(--line2)}
+  ul.facts li{
+    display:grid;grid-template-columns:88px 1fr;gap:12px;
+    padding:10px 0;border-bottom:1px solid var(--line2);
+    font-size:12.5px;color:#9fb0be;
+  }
+  ul.facts li span{
+    font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;
+    text-transform:uppercase;color:#57697a;padding-top:3px;
+  }
+  ul.facts li b{color:#d3dee7;font-weight:500}
+  ul.facts li em{display:block;color:#7d8fa0;font-style:normal;margin-top:2px}
+
+  .meta-line{
+    margin-top:20px;font-family:var(--mono);font-size:11.5px;color:#6b7d8d;
+    line-height:1.9;
+  }
+  .meta-line div{white-space:nowrap}
+  .meta-line div.sig{white-space:normal;max-width:430px}
+  .meta-line .seg + .seg::before{content:"·";color:#3b4c5b;margin:0 7px}
+  .meta-line a{color:#8fb8d4;border-bottom:1px solid #2c4356;padding-bottom:1px}
+  .meta-line a:hover{color:#b6d5ea;border-color:#4a6a84}
+
+  /* ---------------------------------------------------------------- map */
+  .map-fig{margin:0}
+  .map{
+    border:1px solid var(--line);border-radius:4px;background:var(--panel);
+    overflow:hidden;
+  }
+  .map-bar{
+    display:flex;justify-content:space-between;align-items:center;gap:16px;
+    height:40px;padding:0 16px;border-bottom:1px solid var(--line2);
+    font-family:var(--mono);font-size:10px;letter-spacing:.16em;
+    text-transform:uppercase;color:#5b6d7d;
+  }
+  .legend{display:flex;gap:16px;letter-spacing:.1em}
+  .legend > span{white-space:nowrap}
+  .legend i{display:inline-block;width:6px;height:6px;border-radius:50%;margin-right:6px;vertical-align:1px}
+  .legend .g{background:var(--green)}
+  .legend .a{background:var(--amber)}
+  .legend .n{background:#4a5c6c}
+  .map-svg{display:block;width:100%;height:auto}
+
+  .wan{stroke:#1e2a35;stroke-width:1.2;stroke-dasharray:2 6;fill:none}
+  .link{stroke:#263646;stroke-width:1.4;fill:none}
+  .link.flow{stroke:#2f5a78;stroke-dasharray:3 9;animation:flow 3.2s linear infinite}
+  .link.dead{stroke:#2b2a24;stroke-dasharray:2 6}
+  @keyframes flow{from{stroke-dashoffset:24}to{stroke-dashoffset:0}}
+
+  .card{fill:#0f1720;stroke:#22303c;stroke-width:1}
+  .node.down .card{stroke:#43381c}
+  .nm{font-size:14px;font-weight:500;fill:#dae5ee}
+  .sub{font-family:var(--mono);font-size:10.5px;fill:#8395a7}
+  .sub.down{fill:#c39428}
+  .sub.idle{fill:#66798a}
+  .tag{font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;fill:#4a5c6c}
+  .dot{fill:#43c17a}
+  .dot.down{fill:#d9a227}
+  .dot.idle{fill:#4a5c6c}
+  .pulse{fill:none;stroke:#d9a227;stroke-width:1;transform-box:fill-box;transform-origin:center;
+    animation:pulse 3.6s ease-out infinite}
+  @keyframes pulse{
+    0%{transform:scale(1);opacity:.55}
+    70%{transform:scale(3.2);opacity:0}
+    100%{transform:scale(3.2);opacity:0}
+  }
+
+  /* the phone version of the map, hidden until the width needs it */
+  .stack{display:none;padding:12px 14px 14px}
+  .tree,.tree ul{list-style:none;margin:0;padding:0}
+  .tree ul{margin-left:9px;padding-left:15px;border-left:1px solid #1e2a35}
+  .tree li{margin:0 0 6px}
+  .tree li:last-child{margin-bottom:0}
+  .snode{
+    position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;
+    gap:0 10px;align-items:center;
+    padding:7px 10px 7px 11px;
+    background:#0f1720;border:1px solid #22303c;border-radius:3px;
+  }
+  .tree ul > li > .snode::before{
+    content:"";position:absolute;left:-16px;top:50%;width:15px;height:1px;background:#1e2a35;
+  }
+  .snode.down{border-color:#43381c}
+  .sname{font-size:13px;color:#dae5ee;font-weight:500;line-height:1.35}
+  .smeta{grid-column:1;font-family:var(--mono);font-size:10px;color:#8395a7;line-height:1.4}
+  .snode.down .smeta{color:#c39428}
+  .snode.idle .smeta{color:#66798a}
+  .sdot{grid-row:1 / span 2;grid-column:2;width:6px;height:6px;border-radius:50%;background:var(--green)}
+  .sdot.down{background:var(--amber)}
+  .sdot.idle{background:#4a5c6c}
+
+  .map-fig figcaption{
+    margin:12px 2px 0;font-size:12px;line-height:1.55;color:#68798a;max-width:64ch;
+  }
+
+  /* ---------------------------------------------------------------- sections */
+  .sec{padding:0 60px}
+  .sec + .sec{margin-top:56px}
+  .sec-head{display:flex;align-items:baseline;gap:14px;margin:0 0 14px}
+  .sec-head .num{
+    font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;color:#6d8091;
+  }
+  .sec-head h2{
+    font-size:13px;font-weight:600;letter-spacing:.13em;text-transform:uppercase;
+    margin:0;color:#e6edf3;
+  }
+  .sec-head .note{
+    margin-left:auto;font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;
+    color:#5b6d7d;text-transform:uppercase;
+  }
+
+  table{width:100%;border-collapse:collapse;border-top:1.5px solid #2b3a47}
+  thead th{
+    text-align:left;font-family:var(--mono);font-size:9px;letter-spacing:.16em;
+    text-transform:uppercase;color:#6d8091;font-weight:400;
+    padding:10px 18px 10px 0;border-bottom:1px solid #2b3a47;vertical-align:bottom;
+  }
+  thead th:last-child{padding-right:0}
+  tbody td{
+    padding:15px 18px 15px 0;border-bottom:1px solid var(--line2);
+    vertical-align:top;font-size:13.5px;line-height:1.55;color:var(--body);
+  }
+  tbody td:last-child{padding-right:0}
+  td.gear{font-weight:500;color:#e6edf3;width:30%;font-size:14px;line-height:1.4}
+  td.gear small{
+    display:block;font-family:var(--mono);font-size:10.5px;color:#7d8fa1;
+    font-weight:400;margin-top:4px;letter-spacing:.01em;line-height:1.45;
+  }
+  td.access{
+    font-family:var(--mono);font-size:11px;color:#9fb3c2;width:22%;letter-spacing:.02em;
+  }
+  td.why{color:#a3b3c1}
+
+  .cols{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:64px}
+
+  ul.caps{list-style:none;margin:0;padding:0;border-top:1px solid #2b3a47}
+  ul.caps li{
+    display:grid;grid-template-columns:96px 1fr;gap:16px;
+    padding:12px 0;border-bottom:1px solid var(--line2);
+    font-size:13.5px;line-height:1.55;color:var(--body);
+  }
+  ul.caps li span{
+    font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;
+    color:#6d8091;padding-top:4px;
+  }
+
+  ul.absent{list-style:none;margin:0;padding:0;border-top:1px solid #2b3a47}
+  ul.absent li{
+    padding:12px 0;border-bottom:1px solid var(--line2);
+    font-size:13.5px;line-height:1.55;color:var(--body);display:flex;gap:14px;
+  }
+  ul.absent li b{font-weight:500;color:#e6edf3;flex:none;min-width:76px}
+  ul.absent li em{font-style:normal;color:#8fa1b0}
+
+  /* ---------------------------------------------------------------- foot */
+  .foot{
+    border-top:1px solid var(--line);margin-top:64px;
+    padding:30px 60px 46px;display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:64px;
+  }
+  .foot p{margin:0;font-size:13px;line-height:1.65;color:#8fa1b0;max-width:620px}
+  .foot p b{color:#c9d6e1;font-weight:500}
+  .foot .fine{margin-top:14px;font-size:11.5px;line-height:1.62;color:#7d8fa0;max-width:620px}
+  .foot .meta{
+    font-family:var(--mono);font-size:9.5px;letter-spacing:.13em;text-transform:uppercase;
+    color:#4f616f;line-height:2;text-align:right;
+  }
+  .foot .meta b{color:#8fa1b0;font-weight:400}
+  .foot .meta a{color:#8fb8d4}
+
+  /* ---------------------------------------------------------------- widths */
+  /* two columns only when the map still has room to be read */
+  @media (max-width:1339px){
+    .hero{grid-template-columns:minmax(0,1fr);gap:36px;padding:60px 56px 48px}
+    .pitch{max-width:640px}
+    .mapcol{max-width:900px}
+    h1{font-size:44px}
+    .sec{padding:0 56px}
+    .foot{padding:28px 56px 44px;grid-template-columns:minmax(0,1fr) 300px;gap:44px}
+  }
+
+  @media (max-width:980px){
+    .hero{padding:48px 32px 40px}
+    h1{font-size:40px}
+    .sec{padding:0 32px}
+    .cols{grid-template-columns:minmax(0,1fr);gap:44px}
+    .foot{grid-template-columns:minmax(0,1fr);gap:24px;padding:26px 32px 40px}
+    .foot .meta{text-align:left}
+    .sec-head .note{display:none}
+  }
+
+  @media (max-width:760px){
+    .hero{padding:32px 18px 30px;gap:30px}
+    h1{font-size:31px;letter-spacing:-.022em;margin-bottom:14px}
+    .eyebrow{margin-bottom:20px;font-size:10px;gap:10px}
+    .lede{font-size:15px;margin-bottom:22px}
+    .dl{margin-bottom:24px}
+    .btn{padding:13px 18px;font-size:14px}
+    ul.facts li{grid-template-columns:78px 1fr;gap:10px;font-size:12px}
+    .meta-line{font-size:11px}
+    .map-svg{display:none}
+    .stack{display:block}
+    .map-bar{height:auto;padding:10px 12px;font-size:9px;letter-spacing:.12em}
+    .legend{gap:12px}
+    .sec{padding:0 18px}
+    .sec + .sec{margin-top:40px}
+    /* the header row stays in the accessibility tree: the cells are stacked, so a
+       screen reader still needs the column names */
+    thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
+    table,tbody,tr,td{display:block;width:auto}
+    table{border-top:1px solid #2b3a47}
+    tbody tr{padding:14px 0;border-bottom:1px solid var(--line2)}
+    tbody td{border:0;padding:0;font-size:13px}
+    td.gear{width:auto;font-size:14px}
+    td.gear small{margin-bottom:8px}
+    td.access{width:auto;margin:0 0 6px;color:#9fb3c2}
+    ul.caps li{grid-template-columns:84px 1fr;gap:12px;font-size:13px}
+    ul.absent li{flex-direction:column;gap:3px}
+    ul.absent li b{min-width:0}
+    .foot{padding:22px 18px 34px;margin-top:44px}
+  }
+
+  @media (max-width:420px){
+    h1{font-size:28px}
+    .sha .val{font-size:10px}
+    .map-fig figcaption{font-size:11.5px}
+    /* the bar is too narrow for both halves on one line */
+    .map-bar{display:block}
+    .legend{margin-top:7px}
+  }
+
+  @media (prefers-reduced-motion:reduce){
+    .link.flow,.pulse{animation:none}
+    .pulse{opacity:.35}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <div class="pitch">
+      <div class="eyebrow">
+        <span class="name">NetHelper</span>
+        <span class="dot"></span>
+        <span>v{{VERSION}}</span>
+        <span class="pill">{{STATUS}}</span>
+      </div>
+
+      <h1>The site network, <br>in one window.</h1>
+
+      <p class="lede">
+        A Windows app that pings, tests, discovers and connects to the switches,
+        firewalls and controllers on the network you are plugged into.
+        <b>No browser tab, no cloud login.</b>
+      </p>
+
+      <div class="dl">
+        <a class="btn" href="{{DOWNLOAD_URL}}">Download for Windows <span class="arch">x64</span></a>
+        <div class="file">
+          <div class="fname">{{FILENAME}}</div>
+          <div class="fmeta">{{SIZE}} · released {{RELEASED}}</div>
+          <div class="sha">
+            <span class="lbl">SHA-256<button class="copy" type="button" hidden>copy</button></span>
+            <span class="val" id="sha">{{SHA256}}</span>
+          </div>
+        </div>
+      </div>
+
+      <ul class="facts">
+{{FACTS}}      </ul>
+
+      <div class="meta-line">
+        <div><span class="seg"><a href="{{CHANGELOG_URL}}">Changelog</a></span><span class="seg">v{{VERSION}}</span></div>
+        <div class="sig">{{SIGNATURE}}</div>
+      </div>
+    </div>
+
+    <div class="mapcol">
+      <figure class="map-fig">
+        <div class="map">
+          <div class="map-bar">
+            <span>Site map · example data</span>
+            <span class="legend">
+              <span><i class="g"></i>reachable</span>
+              <span><i class="a"></i>no reply</span>
+              <span><i class="n"></i>not polled</span>
+            </span>
+          </div>
+{{MAP_SVG}}{{MAP_STACK}}        </div>
+        <figcaption>{{MAP_CAPTION}}</figcaption>
+      </figure>
+    </div>
+  </header>
+
+  <main>
+    <section class="sec">
+      <div class="sec-head">
+        <span class="num">01</span>
+        <h2>Supported equipment</h2>
+        <span class="note">{{EQUIPMENT_NOTE}}</span>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Equipment</th>
+            <th scope="col">How NetHelper reaches it</th>
+            <th scope="col">What it does there</th>
+          </tr>
+        </thead>
+        <tbody>
+{{EQUIPMENT}}        </tbody>
+      </table>
+    </section>
+
+    <section class="sec cols">
+      <div>
+        <div class="sec-head">
+          <span class="num">02</span>
+          <h2>What it does</h2>
+        </div>
+        <ul class="caps">
+{{DOES}}        </ul>
+      </div>
+
+      <div>
+        <div class="sec-head">
+          <span class="num">03</span>
+          <h2>Deliberately not included</h2>
+        </div>
+        <ul class="absent">
+{{NOT_INCLUDED}}        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="about">
+      <p>
+        <b>NetHelper is a network tool.</b> It talks to switches, firewalls and controllers over
+        the network you are connected to, using the credentials you store for them. It has no
+        cloud service, no agent on the devices and no telemetry: nothing is sent to us or to any
+        cloud service. The only traffic it makes is the ping, DNS and CLI traffic you ask for.
+        Check the SHA-256 above against the file you download before you run it.
+      </p>
+      <p class="fine">
+        NetHelper is not affiliated with, endorsed by or sponsored by CommScope, RUCKUS, Fortinet
+        or any other vendor named on this page. Their names are here only to say what the app
+        talks to.
+      </p>
+    </div>
+    <div class="meta">
+      <div>NetHelper {{VERSION}} · {{RELEASED}}</div>
+      <div>{{STATUS}}</div>
+      <div><a href="{{CHANGELOG_URL}}">Changelog</a></div>
+    </div>
+  </footer>
+
+</div>
+
+<script>
+(function () {
+  var button = document.querySelector('.copy');
+  var value = document.getElementById('sha');
+  if (!button || !value) { return; }
+  button.hidden = false;
+
+  function done() {
+    button.textContent = 'copied';
+    button.setAttribute('data-done', '');
+    setTimeout(function () {
+      button.textContent = 'copy';
+      button.removeAttribute('data-done');
+    }, 1600);
+  }
+
+  function fallback(text) {
+    var area = document.createElement('textarea');
+    area.value = text;
+    area.style.position = 'fixed';
+    area.style.opacity = '0';
+    document.body.appendChild(area);
+    area.select();
+    try { document.execCommand('copy'); done(); } catch (e) {}
+    document.body.removeChild(area);
+  }
+
+  button.addEventListener('click', function () {
+    var text = value.textContent.trim();
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, function () { fallback(text); });
+    } else {
+      fallback(text);
+    }
+  });
+})();
+</script>
+</body>
+</html>
