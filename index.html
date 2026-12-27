@@ -86,6 +86,9 @@
     border:1px solid #e9eff4;
   }
   .btn:hover{background:#fff;border-color:#fff;color:#0a0f14}
+  .btn.disabled,.btn.disabled:hover{
+    background:#3a434c;border-color:#3a434c;color:#8795a2;cursor:not-allowed;
+  }
   .btn .arch{
     font-family:var(--mono);font-size:11px;font-weight:500;color:#48586a;letter-spacing:.06em;
   }
@@ -408,19 +411,7 @@
       </p>
 
       <div class="dl">
-        <a class="btn" href="https://drive.usercontent.google.com/download?id=1-KQauF0KJ3F5emB1YbvxBH5GaDsWSQ5-&amp;export=download&amp;confirm=t">Download for Windows <span class="arch">x64</span></a>
-        <div class="file">
-          <div class="fname">NetHelper-5.0.0-setup.exe</div>
-          <div class="fmeta">45.9 MB · released 27 December 2026</div>
-          <div class="also">
-            <a href="https://drive.usercontent.google.com/download?id=1R67wAf1NC5NkOQapRn1kXIZgT3TAViTf&amp;export=download&amp;confirm=t">NetHelper-5.0.0-win-x64.exe</a><span>68.2 MB</span>
-            <a href="https://drive.usercontent.google.com/download?id=18g191ATm4QpDa8R5P-3pOIjbPG5TwHaK&amp;export=download&amp;confirm=t">User manual (PDF)</a><span>1.2 MB</span>
-          </div>
-          <div class="sha">
-            <span class="lbl">SHA-256 of NetHelper-5.0.0-win-x64.exe<button class="copy" type="button" hidden>copy</button></span>
-            <span class="val" id="sha">1aa7a818980f824d7af3a34c61a4713474fe694401264cedd7c915a898ab933e</span>
-          </div>
-        </div>
+        <span class="btn disabled" aria-disabled="true">Download coming soon</span>
       </div>
     </div>
 
