@@ -86,6 +86,9 @@
     border:1px solid #e9eff4;
   }
   .btn:hover{background:#fff;border-color:#fff;color:#0a0f14}
+  .btn.disabled,.btn.disabled:hover{
+    background:#3a434c;border-color:#3a434c;color:#8795a2;cursor:not-allowed;
+  }
   .btn .arch{
     font-family:var(--mono);font-size:11px;font-weight:500;color:#48586a;letter-spacing:.06em;
   }
@@ -408,19 +411,7 @@
       </p>
 
       <div class="dl">
-        <a class="btn" href="{{DOWNLOAD_URL}}">Download for Windows <span class="arch">x64</span></a>
-        <div class="file">
-          <div class="fname">{{FILENAME}}</div>
-          <div class="fmeta">{{SIZE}} · released {{RELEASED}}</div>
-          <div class="also">
-            <a href="{{PORTABLE_URL}}">{{PORTABLE_NAME}}</a><span>{{PORTABLE_SIZE}}</span>
-            <a href="{{MANUAL_URL}}">User manual (PDF)</a><span>{{MANUAL_SIZE}}</span>
-          </div>
-          <div class="sha">
-            <span class="lbl">SHA-256 of {{PORTABLE_NAME}}<button class="copy" type="button" hidden>copy</button></span>
-            <span class="val" id="sha">{{SHA256}}</span>
-          </div>
-        </div>
+        <span class="btn disabled" aria-disabled="true">Download coming soon</span>
       </div>
     </div>
 
