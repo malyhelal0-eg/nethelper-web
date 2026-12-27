@@ -43,10 +43,18 @@
   a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
 
   /* ---------------------------------------------------------------- hero */
+  /* the hero is one grid in every layout: the text column holds the pitch and
+     the facts, the map sits beside it on a wide screen and drops between the
+     two when the layout stacks. Same elements, one DOM order. */
   .hero{
-    display:grid;grid-template-columns:440px minmax(0,1fr);gap:52px;
+    display:grid;grid-template-columns:440px minmax(0,1fr);
+    grid-template-areas:"pitch map" "tail map";
+    column-gap:52px;row-gap:0;
     align-items:start;padding:70px 60px 54px;
   }
+  .pitch{grid-area:pitch}
+  .mapcol{grid-area:map}
+  .tail{grid-area:tail}
 
   .eyebrow{
     display:flex;align-items:center;gap:13px;
@@ -287,7 +295,7 @@
   @media (min-width:1200px) and (max-width:1339px){
     .hero{
       grid-template-columns:clamp(430px,71.4vw - 517px,440px) minmax(0,1fr);
-      gap:clamp(36px,11.4vw - 101px,52px);
+      column-gap:clamp(36px,11.4vw - 101px,52px);
       padding:70px clamp(40px,14.3vw - 131px,60px) 54px;
     }
     h1{font-size:44px}
@@ -298,10 +306,15 @@
     }
   }
 
-  /* below 1200 the map has no room beside the text: it goes underneath */
+  /* below 1200 the map has no room beside the text: it stacks, and it goes
+     straight after the download block, so a phone meets the map before the
+     facts and the changelog line */
   @media (max-width:1199px){
-    .hero{grid-template-columns:minmax(0,1fr);gap:36px;padding:60px 56px 48px}
-    .pitch{max-width:640px}
+    .hero{
+      grid-template-columns:minmax(0,1fr);grid-template-areas:"pitch" "map" "tail";
+      gap:36px;padding:60px 56px 48px;
+    }
+    .pitch,.tail{max-width:640px}
     .mapcol{max-width:900px}
     h1{font-size:44px}
     .sec{padding:0 56px}
@@ -394,17 +407,6 @@
             <span class="val" id="sha">1932aad45186ad5d0fc341ba353a3efefee8462caa8f5bebed73131900d4738b</span>
           </div>
         </div>
-      </div>
-
-      <ul class="facts">
-        <li><span>Runs on</span><div><b>Windows 10 22H2 · 11 · Server 2019/2022</b> <em>64-bit</em></div></li>
-        <li><span>Works with</span><div><b>Ruckus ICX · SmartZone · FortiGate</b> <em>and anything with an IP, a web GUI or a console port</em></div></li>
-        <li><span>Transport</span><div><b>ICMP · SSH · Telnet · HTTP(S) · serial</b> <em>no SNMP, no agent, no telemetry</em></div></li>
-      </ul>
-
-      <div class="meta-line">
-        <div><span class="seg"><a href="changelog.html">Changelog</a></span><span class="seg">v5.0.0</span></div>
-        <div class="sig">unsigned build: Windows warns about an unknown publisher, and Smart App Control or company policy may block it</div>
       </div>
     </div>
 
@@ -507,6 +509,19 @@
         </div>
         <figcaption>A picture of what the app shows: every saved device, its latency, and the ones that stopped answering. SSH, Telnet, web GUI and serial open in the same window. Nothing on this page polls a network.</figcaption>
       </figure>
+    </div>
+
+    <div class="tail">
+      <ul class="facts">
+        <li><span>Runs on</span><div><b>Windows 10 22H2 · 11 · Server 2019/2022</b> <em>64-bit</em></div></li>
+        <li><span>Works with</span><div><b>Ruckus ICX · SmartZone · FortiGate</b> <em>and anything with an IP, a web GUI or a console port</em></div></li>
+        <li><span>Transport</span><div><b>ICMP · SSH · Telnet · HTTP(S) · serial</b> <em>no SNMP, no agent, no telemetry</em></div></li>
+      </ul>
+
+      <div class="meta-line">
+        <div><span class="seg"><a href="changelog.html">Changelog</a></span><span class="seg">v5.0.0</span></div>
+        <div class="sig">unsigned build: Windows warns about an unknown publisher, and Smart App Control or company policy may block it</div>
+      </div>
     </div>
   </header>
 
