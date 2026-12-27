@@ -278,8 +278,28 @@
   .foot .meta a{color:#8fb8d4}
 
   /* ---------------------------------------------------------------- widths */
-  /* two columns only when the map still has room to be read */
-  @media (max-width:1339px){
+  /* two columns down to 1200: the text column narrows and the page padding
+     tightens so the map keeps the width it has at 1340 and stays readable.
+     The clamp limits are the 1340 values (440px / 52px / 60px) and the 1200
+     ones (430px / 36px / 40px), so nothing jumps at either end. The 430px
+     floor is the narrowest the text column can go and still hold the headline
+     on two lines and the SHA-256 on one. */
+  @media (min-width:1200px) and (max-width:1339px){
+    .hero{
+      grid-template-columns:clamp(430px,71.4vw - 517px,440px) minmax(0,1fr);
+      gap:clamp(36px,11.4vw - 101px,52px);
+      padding:70px clamp(40px,14.3vw - 131px,60px) 54px;
+    }
+    h1{font-size:44px}
+    .sec{padding:0 clamp(40px,14.3vw - 131px,60px)}
+    .foot{
+      padding:30px clamp(40px,14.3vw - 131px,60px) 46px;
+      grid-template-columns:minmax(0,1fr) 340px;gap:64px;
+    }
+  }
+
+  /* below 1200 the map has no room beside the text: it goes underneath */
+  @media (max-width:1199px){
     .hero{grid-template-columns:minmax(0,1fr);gap:36px;padding:60px 56px 48px}
     .pitch{max-width:640px}
     .mapcol{max-width:900px}
