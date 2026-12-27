@@ -358,6 +358,11 @@ def tokens(cfg):
         "SHA256": esc(cfg["sha256"]),
         "SIZE": esc(cfg["size"]),
         "DOWNLOAD_URL": esc(cfg["download_url"], quote=True),
+        "PORTABLE_URL": esc(cfg["portable_url"], quote=True),
+        "PORTABLE_NAME": esc(cfg["portable_name"]),
+        "PORTABLE_SIZE": esc(cfg["portable_size"]),
+        "MANUAL_URL": esc(cfg["manual_url"], quote=True),
+        "MANUAL_SIZE": esc(cfg["manual_size"]),
         "CHANGELOG_URL": esc(cfg["changelog_url"], quote=True),
         "RELEASED": esc(cfg["released"]),
         "STATUS": esc(cfg["status"]),
@@ -404,3 +409,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+

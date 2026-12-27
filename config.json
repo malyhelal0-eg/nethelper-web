@@ -2,9 +2,14 @@
   "version": "5.0.0",
   "released": "27 December 2026",
   "status": "internal build",
-  "filename": "NetHelper-5.0.0-win-x64.exe",
-  "sha256": "1932aad45186ad5d0fc341ba353a3efefee8462caa8f5bebed73131900d4738b",
-  "download_url": "NetHelper-5.0.0-win-x64.exe",
+  "filename": "NetHelper-5.0.0-setup.exe",
+  "sha256": "1aa7a818980f824d7af3a34c61a4713474fe694401264cedd7c915a898ab933e",
+  "download_url": "https://drive.usercontent.google.com/download?id=1-KQauF0KJ3F5emB1YbvxBH5GaDsWSQ5-&export=download&confirm=t",
+  "portable_url": "https://drive.usercontent.google.com/download?id=1R67wAf1NC5NkOQapRn1kXIZgT3TAViTf&export=download&confirm=t",
+  "portable_name": "NetHelper-5.0.0-win-x64.exe",
+  "portable_size": "68.2 MB",
+  "manual_url": "https://drive.usercontent.google.com/download?id=18g191ATm4QpDa8R5P-3pOIjbPG5TwHaK&export=download&confirm=t",
+  "manual_size": "1.2 MB",
   "changelog_url": "changelog.html",
   "windows": "Windows 10 22H2 · 11 · Server 2019/2022",
   "arch": "64-bit",
@@ -264,5 +269,5 @@
       "summary": "Saved-password handling rewritten. A saved credential is no longer wiped when it cannot be read under the current Windows account, the app now says when it cannot read one instead of showing an empty box, and a failed save leaves the previous file untouched."
     }
   ],
-  "size": "68 MB"
+  "size": "45.9 MB"
 }
