@@ -99,6 +99,15 @@
     margin-top:7px;font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;
     text-transform:uppercase;color:#6b7d8d;
   }
+  .also{
+    margin-top:9px;display:flex;flex-wrap:wrap;align-items:baseline;gap:3px 9px;
+  }
+  .also a{
+    font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;
+    border-bottom:1px solid #26333f;padding-bottom:1px;
+  }
+  .also a:hover{color:#d6e8f4;border-color:#3a4d5e}
+  .also span{font-family:var(--mono);font-size:9px;letter-spacing:.1em;color:#57697a}
   .sha{margin-top:8px}
   .sha .lbl{
     display:flex;align-items:center;gap:9px;font-family:var(--mono);font-size:8.5px;
@@ -402,8 +411,12 @@
         <div class="file">
           <div class="fname">{{FILENAME}}</div>
           <div class="fmeta">{{SIZE}} · released {{RELEASED}}</div>
+          <div class="also">
+            <a href="{{PORTABLE_URL}}">{{PORTABLE_NAME}}</a><span>{{PORTABLE_SIZE}}</span>
+            <a href="{{MANUAL_URL}}">User manual (PDF)</a><span>{{MANUAL_SIZE}}</span>
+          </div>
           <div class="sha">
-            <span class="lbl">SHA-256<button class="copy" type="button" hidden>copy</button></span>
+            <span class="lbl">SHA-256 of {{PORTABLE_NAME}}<button class="copy" type="button" hidden>copy</button></span>
             <span class="val" id="sha">{{SHA256}}</span>
           </div>
         </div>
