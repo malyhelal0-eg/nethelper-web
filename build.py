@@ -1,10 +1,8 @@
 #!/usr/bin/env python3
 """Build the NetHelper download page.
 
-config.json is the only file to touch when a new exe is published. Everything
-the page states about the build (version, file name, SHA-256, release date,
-download URL) and everything it lists (facts, supported equipment, what it
-does, what it deliberately leaves out, the site map) is read from there.
+config.json is the only file to touch for page content and build status. The
+page's version, release date and the facts it lists are read from there.
 
     python3 build.py            # writes dist/index.html and dist/changelog.html
 
@@ -22,12 +20,8 @@ CONFIG = ROOT / "config.json"
 SRC = ROOT / "src"
 DIST = ROOT / "dist"
 
-HEX64 = re.compile(r"^[0-9a-f]{64}$")
 TOKEN = re.compile(r"\{\{[A-Z0-9_]+\}\}")
 STATES = {"ok", "down", "idle"}
-# nethelper.app came from the design mockup. It is a live site belonging to
-# somebody else's product now, so a download button must never point at it.
-PLACEHOLDER_HOSTS = {"nethelper.app", "www.nethelper.app"}
 
 
 def fail(msg):
@@ -103,50 +97,20 @@ def load_config():
     except json.JSONDecodeError as e:
         fail("config.json is not valid JSON: %s" % e)
 
-    for key in ("version", "released", "sha256", "download_url", "windows", "arch", "size"):
+    for key in ("version", "released", "windows", "arch"):
         if not str(cfg.get(key, "")).strip():
             fail("config.json is missing '%s'" % key)
 
-    # The exe file name follows the version unless the config overrides it.
-    cfg.setdefault("filename", "NetHelper-{}-win-x64.exe".format(cfg["version"]))
+    cfg.setdefault("download_enabled", False)
+    if not isinstance(cfg["download_enabled"], bool):
+        fail("download_enabled must be true or false")
+    if cfg["download_enabled"]:
+        fail("download_enabled must remain false until downloads are restored")
     cfg.setdefault("status", "")
     cfg.setdefault("signature", "unsigned build: Windows warns about an unknown publisher")
     cfg.setdefault("changelog_url", "changelog.html")
     cfg.setdefault("equipment_note", "")
     cfg.setdefault("changelog", [])
-
-    if not HEX64.match(cfg["sha256"]):
-        fail("sha256 must be 64 lowercase hex characters, got %r" % cfg["sha256"])
-    if "/" in cfg["filename"]:
-        fail("filename must be a bare file name, not a path: %r" % cfg["filename"])
-    if cfg["version"] not in cfg["filename"]:
-        print(
-            "warning: the version (%s) does not appear in the file name (%s). "
-            "Check that the two match." % (cfg["version"], cfg["filename"]),
-            file=sys.stderr,
-        )
-    url = cfg["download_url"].strip()
-    host = re.sub(r"^[a-z][a-z0-9+.-]*://", "", url, flags=re.I)
-    host = host.split("/")[0].split("?")[0].split("#")[0]
-    if "@" in host:
-        host = host.rsplit("@", 1)[1]
-    host = host.split(":")[0].lower()
-    if host in PLACEHOLDER_HOSTS:
-        fail("download_url still points at %s, the placeholder domain from the "
-             "mockup: a different company's product is published there, so the "
-             "button would send visitors to it. Set download_url to the real exe "
-             "URL, or to a bare file name served next to index.html." % host)
-    if url.lower().startswith("http://"):
-        print("warning: download_url is plain http. Serve the exe over https.",
-              file=sys.stderr)
-
-    if cfg.get("sha256_is_placeholder"):
-        print(
-            "warning: sha256 in config.json is still the placeholder from the mockup. "
-            "Replace it with the hash of the exe you are publishing "
-            "(certutil -hashfile <file> SHA256, or sha256sum <file>).",
-            file=sys.stderr,
-        )
 
     for key in ("facts", "equipment", "does", "not_included"):
         if not cfg.get(key):
@@ -354,15 +318,6 @@ def changelog_entries(cfg):
 def tokens(cfg):
     return {
         "VERSION": esc(cfg["version"]),
-        "FILENAME": esc(cfg["filename"]),
-        "SHA256": esc(cfg["sha256"]),
-        "SIZE": esc(cfg["size"]),
-        "DOWNLOAD_URL": esc(cfg["download_url"], quote=True),
-        "PORTABLE_URL": esc(cfg["portable_url"], quote=True),
-        "PORTABLE_NAME": esc(cfg["portable_name"]),
-        "PORTABLE_SIZE": esc(cfg["portable_size"]),
-        "MANUAL_URL": esc(cfg["manual_url"], quote=True),
-        "MANUAL_SIZE": esc(cfg["manual_size"]),
         "CHANGELOG_URL": esc(cfg["changelog_url"], quote=True),
         "RELEASED": esc(cfg["released"]),
         "STATUS": esc(cfg["status"]),
@@ -403,10 +358,8 @@ def main():
     values = tokens(cfg)
     render("index.template.html", values, "index.html")
     render("changelog.template.html", values, "changelog.html")
-    print("version %s, %s, sha256 %s"
-          % (cfg["version"], cfg["filename"], cfg["sha256"][:16] + "..."))
+    print("version %s, downloads disabled" % cfg["version"])
 
 
 if __name__ == "__main__":
     main()
-
