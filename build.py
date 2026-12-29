@@ -105,7 +105,13 @@ def load_config():
     if not isinstance(cfg["download_enabled"], bool):
         fail("download_enabled must be true or false")
     if cfg["download_enabled"]:
-        fail("download_enabled must remain false until downloads are restored")
+        for key in ("filename", "size", "sha256", "download_url",
+                    "portable_url", "portable_name", "portable_size",
+                    "manual_url", "manual_size"):
+            if not str(cfg.get(key, "")).strip():
+                fail("download_enabled is true but config.json is missing '%s'" % key)
+        if not re.fullmatch(r"[0-9a-f]{64}", str(cfg["sha256"])):
+            fail("sha256 must be 64 lowercase hex characters")
     cfg.setdefault("status", "")
     cfg.setdefault("signature", "unsigned build: Windows warns about an unknown publisher")
     cfg.setdefault("changelog_url", "changelog.html")
@@ -315,9 +321,43 @@ def changelog_entries(cfg):
 
 # --------------------------------------------------------------------------- build
 
+def download_block(cfg):
+    """The download block: the live button, or the held label when downloads are off."""
+    if not cfg["download_enabled"]:
+        return (
+            '      <div class="dl">\n'
+            '        <span class="btn disabled" aria-disabled="true">Download coming soon</span>\n'
+            '      </div>'
+        )
+    return (
+        '      <div class="dl">\n'
+        '        <a class="btn" href="%s">Download for Windows <span class="arch">x64</span></a>\n'
+        '        <div class="file">\n'
+        '          <div class="fname">%s</div>\n'
+        '          <div class="fmeta">%s \u00b7 released %s</div>\n'
+        '          <div class="also">\n'
+        '            <a href="%s">%s</a><span>%s</span>\n'
+        '            <a href="%s">User manual (PDF)</a><span>%s</span>\n'
+        '          </div>\n'
+        '          <div class="sha">\n'
+        '            <span class="lbl">SHA-256 of %s<button class="copy" type="button" hidden>copy</button></span>\n'
+        '            <span class="val" id="sha">%s</span>\n'
+        '          </div>\n'
+        '        </div>\n'
+        '      </div>'
+        % (esc(cfg["download_url"], quote=True), esc(cfg["filename"]),
+           esc(cfg["size"]), esc(cfg["released"]),
+           esc(cfg["portable_url"], quote=True), esc(cfg["portable_name"]),
+           esc(cfg["portable_size"]),
+           esc(cfg["manual_url"], quote=True), esc(cfg["manual_size"]),
+           esc(cfg["portable_name"]), esc(cfg["sha256"]))
+    )
+
+
 def tokens(cfg):
     return {
         "VERSION": esc(cfg["version"]),
+        "DOWNLOAD_BLOCK": download_block(cfg),
         "CHANGELOG_URL": esc(cfg["changelog_url"], quote=True),
         "RELEASED": esc(cfg["released"]),
         "STATUS": esc(cfg["status"]),
@@ -358,7 +398,7 @@ def main():
     values = tokens(cfg)
     render("index.template.html", values, "index.html")
     render("changelog.template.html", values, "changelog.html")
-    print("version %s, downloads disabled" % cfg["version"])
+    print("version %s, downloads %s" % (cfg["version"], "enabled" if cfg["download_enabled"] else "disabled"))
 
 
 if __name__ == "__main__":
